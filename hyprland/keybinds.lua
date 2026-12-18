@@ -149,8 +149,8 @@ create_bind(vars.kbWallpaper, actions.wallpaper())
 create_bind(vars.kbTheme, actions.theme())
 
 -- Brightness
-create_bind("XF86MonBrightnessUp", actions.brightness(vars.brightnessStep .. "%+"), locked_repeating)
-create_bind("XF86MonBrightnessDown", actions.brightness(vars.brightnessStep .. "%-"), locked_repeating)
+create_bind({ vars.kbBrightnessUp, "XF86MonBrightnessUp" }, actions.brightness(vars.brightnessStep .. "%+"), locked_repeating)
+create_bind({ vars.kbBrightnessDown, "XF86MonBrightnessDown" }, actions.brightness(vars.brightnessStep .. "%-"), locked_repeating)
 
 -- Media
 create_bind({ vars.kbMediaToggle, "XF86AudioPlay", "XF86AudioPause" }, actions.media("play-pause"), locked)
@@ -159,26 +159,25 @@ create_bind({ vars.kbMediaPrev, "XF86AudioPrev" }, actions.media("previous"), lo
 create_bind({ vars.kbMediaStop, "XF86AudioStop" }, actions.media("stop"), locked)
 
 -- Volume
-create_bind({ vars.kbVolumeMute, "XF86AudioMute" }, hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), locked)
-create_bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), locked)
+create_bind({ vars.kbVolumeMute, "XF86AudioMute" }, actions.volume("mute"), locked)
+create_bind("XF86AudioMicMute", actions.volume("mic-mute"), locked)
 create_bind(
-    "XF86AudioRaiseVolume",
-    hl.dsp.exec_cmd(
-        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l " ..
-        (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%+"
-    ),
+    { vars.kbVolumeUp, "XF86AudioRaiseVolume" },
+    actions.volume("up", { step = vars.volumeStep, max = vars.volumeMax }),
     locked_repeating
 )
 create_bind(
-    "XF86AudioLowerVolume",
-    hl.dsp.exec_cmd(
-        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%-"
-    ),
+    { vars.kbVolumeDown, "XF86AudioLowerVolume" },
+    actions.volume("down", { step = vars.volumeStep }),
     locked_repeating
 )
 
--- Sleep
+-- Session
 create_bind(vars.kbSleep, hl.dsp.exec_cmd(vars.sleepGestureCmd), locked)
+create_bind(
+    vars.kbLogout,
+    hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call session toggle')
+)
 
 -- Clipboard picker and paste via cliphist
 create_bind(vars.kbClipboard, actions.clipboard("pick"))

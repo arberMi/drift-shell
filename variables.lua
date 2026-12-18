@@ -110,7 +110,7 @@ return {
     -- Special workspaces toggles
     kbSpecialWs                = "SUPER + S",
     kbSystemMonitorWs          = "CTRL + SHIFT + Escape",
-    kbMusicWs                  = "SUPER + M",
+    kbMusicWs                  = "SUPER + ALT + M",
     kbCommunicationWs          = "SUPER + D",
     kbTodoWs                   = "SUPER + R",
 
@@ -137,9 +137,13 @@ return {
     kbMediaPrev                = "CTRL + SUPER + Minus",
     kbMediaStop                = "CTRL + SUPER + Backspace",
     kbVolumeMute               = "SUPER + SHIFT + M",
+    kbVolumeUp                 = "SUPER + F8",
+    kbVolumeDown               = "SUPER + F7",
+    kbBrightnessUp             = "SUPER + F3",
+    kbBrightnessDown           = "SUPER + F2",
 
     -- Misc
-    kbLauncher                 = "SUPER + SUPER_L",
+    kbLauncher                 = "Super_L",
     kbSession                  = "CTRL + ALT + Delete",
     kbShowSidebar              = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
@@ -148,6 +152,7 @@ return {
     kbTheme                    = "SUPER + SHIFT + T",
     kbLock                     = "SUPER + L",
     kbSleep                    = "SUPER + SHIFT + L",
+    kbLogout                   = "SUPER + M",
 
     -- Clipboard and emoji picker
     kbClipboard                = "SUPER + V",

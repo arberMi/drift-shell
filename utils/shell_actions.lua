@@ -121,10 +121,69 @@ function M.media(action)
     return hl.dsp.exec_cmd("playerctl " .. action)
 end
 
---- Adjust display backlight via brightnessctl.
+local function osd_ipc_call(args)
+    return string.format(
+        'quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call osd %s >/dev/null 2>&1 || true',
+        args
+    )
+end
+
+--- Adjust display backlight via brightnessctl and notify the notch OSD.
 --- @param delta string e.g. `"5%+"` or `"5%-"`
 function M.brightness(delta)
-    return hl.dsp.exec_cmd("brightnessctl set " .. delta)
+    return sh_cmd(string.format([[
+        brightnessctl set %s >/dev/null || exit 1
+        pct="$(brightnessctl -m | awk -F, 'NR==1 { gsub(/%%/, "", $4); print $4 }')"
+        %s
+    ]], sh_quote(delta), osd_ipc_call('brightness "${pct:-0}"')))
+end
+
+--- Adjust PipeWire sink/source volume or mute state via wpctl and notify the notch OSD.
+--- @param action '"up"'|'"down"'|'"mute"'|'"mic-mute"'
+--- @param opts table|nil `{ step = number, max = number }`
+function M.volume(action, opts)
+    opts = opts or {}
+    local step = tonumber(opts.step) or 5
+    local max_pct = tonumber(opts.max) or 100
+
+    local target = "@DEFAULT_AUDIO_SINK@"
+    local osd_kind = "volume"
+    local wpctl_cmd
+
+    if action == "up" then
+        wpctl_cmd = string.format(
+            "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume -l %.2f @DEFAULT_AUDIO_SINK@ %d%%+",
+            max_pct / 100,
+            step
+        )
+    elseif action == "down" then
+        wpctl_cmd = string.format(
+            "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ %d%%-",
+            step
+        )
+    elseif action == "mute" then
+        wpctl_cmd = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    elseif action == "mic-mute" then
+        target = "@DEFAULT_AUDIO_SOURCE@"
+        osd_kind = "mic"
+        wpctl_cmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    else
+        error("Unsupported volume action: " .. tostring(action))
+    end
+
+    return sh_cmd(string.format([[
+        %s >/dev/null || exit 1
+        out="$(wpctl get-volume %s)"
+        vol="${out#Volume: }"
+        muted=0
+        case "$vol" in
+            *"[MUTED]"*)
+                muted=1
+                vol="${vol%% *}"
+                ;;
+        esac
+        %s
+    ]], wpctl_cmd, target, osd_ipc_call(osd_kind .. ' "${vol:-0}" "$muted"')))
 end
 
 local function ensure_awww_daemon_snippet()
