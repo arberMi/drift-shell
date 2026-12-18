@@ -121,6 +121,7 @@ return {
     kbAntigravity              = "SUPER + A",
     kbFileExplorer             = "SUPER + E",
     kbAudioSettings            = "CTRL + ALT + V",
+    kbControlCenter            = "SUPER + I",
 
     -- Utilities
     kbScreenshot               = "Print",
@@ -145,7 +146,7 @@ return {
     -- Misc
     kbLauncher                 = "Super_L",
     kbSession                  = "CTRL + ALT + Delete",
-    kbShowSidebar              = "SUPER + N",
+    kbNotifications            = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
     kbShowPanels               = "SUPER + K",
     kbWallpaper                = "SUPER + SHIFT + W",

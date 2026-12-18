@@ -234,19 +234,9 @@ function M.wallpaper()
     ]])
 end
 
---- Sync generated theme files with Theme.qml on startup.
-function M.theme_sync_cmd()
-    return 'python3 "$HOME/.config/hypr/utils/apply_theme.py" --sync'
-end
-
---- Pick and apply a theme from Theme.qml via fuzzel.
+--- Toggle the Quickshell theme picker.
 function M.theme()
-    return sh_cmd(string.format([[
-        script="$HOME/.config/hypr/utils/apply_theme.py"
-        sel="$(python3 "$script" --list | %s)"
-        [ -n "$sel" ] || exit 0
-        python3 "$script" "$sel"
-    ]], fuzzel_dmenu_cmd("Theme > ")))
+    return hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call themepicker toggle')
 end
 
 --- Launch the configured terminal, applying generated foot theme flags when using foot.

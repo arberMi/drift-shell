@@ -26,9 +26,6 @@ hl.on("hyprland.start", function()
     -- Forward bluetooth media commands to MPRIS
     hl.exec_cmd("mpris-proxy")
 
-    -- Sync theme outputs with Theme.qml
-    hl.exec_cmd(actions.theme_sync_cmd())
-
     -- Start wallpaper daemon and restore last wallpaper
     hl.exec_cmd(actions.wallpaper_restore_cmd())
 

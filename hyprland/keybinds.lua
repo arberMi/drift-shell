@@ -172,6 +172,22 @@ create_bind(
     locked_repeating
 )
 
+-- Control Center
+create_bind(
+    vars.kbControlCenter,
+    hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call controlcenter toggle')
+)
+
+-- Notifications
+create_bind(
+    vars.kbNotifications,
+    hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call notifications toggle')
+)
+create_bind(
+    vars.kbClearNotifs,
+    hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call notifications clear')
+)
+
 -- Session
 create_bind(vars.kbSleep, hl.dsp.exec_cmd(vars.sleepGestureCmd), locked)
 create_bind(
