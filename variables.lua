@@ -10,7 +10,7 @@ return {
     browser                    = "brave",
     editor                     = "codium",
     antigravity                = "antigravity",
-    fileExplorer               = "thunar",
+    fileExplorer               = "nautilus",
     audioSettings              = "pwvucontrol",
 
     -- Touchpad

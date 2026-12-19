@@ -57,7 +57,7 @@ QtObject {
         { category: "apps", label: "Browser", keys: ["Super", "W"], desc: "Launch Brave" },
         { category: "apps", label: "Code Editor", keys: ["Super", "C"], desc: "Launch VSCodium" },
         { category: "apps", label: "Antigravity", keys: ["Super", "A"], desc: "Launch Antigravity" },
-        { category: "apps", label: "File Explorer", keys: ["Super", "E"], desc: "Launch Thunar" },
+        { category: "apps", label: "File Explorer", keys: ["Super", "E"], desc: "Launch Nautilus" },
         { category: "apps", label: "Audio Settings", keys: ["Ctrl", "Alt", "V"], desc: "Launch pwvucontrol" },
         { category: "apps", label: "Control Center", keys: ["Super", "I"], desc: "Toggle Quickshell panel" },
         { category: "apps", label: "Wallpaper Picker", keys: ["Super", "Tab"], desc: "Toggle wallpicker" },

@@ -1,16 +1,16 @@
-set -g fish_color_normal d8e6de
-set -g fish_color_command 00e0b4
-set -g fish_color_keyword 8cd2d9
-set -g fish_color_param d8e6de
-set -g fish_color_quote a0d0ca
-set -g fish_color_redirection a0d0ca
-set -g fish_color_end 8cd2d9
+set -g fish_color_normal e2e1ef
+set -g fish_color_command bac3ff
+set -g fish_color_keyword d7bcf3
+set -g fish_color_param e2e1ef
+set -g fish_color_quote c9c1ea
+set -g fish_color_redirection c9c1ea
+set -g fish_color_end d7bcf3
 set -g fish_color_error ffb4ab
-set -g fish_color_comment 86948d
-set -g fish_color_operator 00e0b4
-set -g fish_color_escape 8cd2d9
-set -g fish_color_autosuggestion 86948d
-set -g fish_color_cwd 00e0b4
+set -g fish_color_comment 8f909c
+set -g fish_color_operator bac3ff
+set -g fish_color_escape d7bcf3
+set -g fish_color_autosuggestion 8f909c
+set -g fish_color_cwd bac3ff
 set -g fish_color_cwd_root ffb4ab
-set -g fish_color_search_match --background=00e0b4 00382b
-set -g fish_color_selection --background=00e0b4 00382b
+set -g fish_color_search_match --background=bac3ff 00208e
+set -g fish_color_selection --background=bac3ff 00208e

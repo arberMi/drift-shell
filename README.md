@@ -56,7 +56,7 @@ return {
 }
 ```
 
-Default app commands live in `variables.lua`: `foot`, `brave`, `codium`, `thunar`, and `pwvucontrol`. Special-workspace toggles also expect `fish`, `btop`, and whatever apps you enable in `~/.config/caelestia/cli.json`.
+Default app commands live in `variables.lua`: `foot`, `brave`, `codium`, `nautilus`, and `pwvucontrol`. Special-workspace toggles also expect `fish`, `btop`, and whatever apps you enable in `~/.config/caelestia/cli.json`.
 
 ## Quickshell
 
