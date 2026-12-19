@@ -1,0 +1,145 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": null,
+  "display": {
+    "separator": "",
+    "brightColor": false,
+    "constants": [
+      "\u001b[s\u001b[48C\u001b[38;5;240m│\u001b[0m\u001b[u",
+      "\u001b[38;2;134;148;141m",
+      "\u001b[0m"
+    ],
+    "bar": {
+      "border": {
+        "left": "",
+        "leftElapsed": "",
+        "right": "",
+        "rightElapsed": ""
+      },
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "color": {
+        "elapsed": "cyan",
+        "total": "bright_black"
+      },
+      "width": 12
+    },
+    "percent": {
+      "type": [
+        "num",
+        "bar"
+      ],
+      "color": {
+        "green": "cyan",
+        "yellow": "yellow",
+        "red": "red"
+      }
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "custom",
+      "format": "{$2}╭─ {#38;2;0;224;180}󰣇 system{#}{$2} ─────────────────────────────────────────────────╮{$3}"
+    },
+    {
+      "type": "title",
+      "key": "{$2}│{$3} {#38;2;0;224;180}{#}  user    {$1}",
+      "format": "{#38;2;216;230;222}{user-name}{#}{#38;2;134;148;141}@{$3}{#38;2;160;208;202}{host-name}{#}"
+    },
+    {
+      "type": "os",
+      "key": "{$2}│{$3} {#38;2;160;208;202}󰻀{#}  distro  {$1}",
+      "format": "{pretty-name} ({arch})"
+    },
+    {
+      "type": "kernel",
+      "key": "{$2}│{$3} {#38;2;0;224;180}{#}  kernel  {$1}",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "{$2}│{$3} {#38;2;140;210;217}{#}  wm      {$1}",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "shell",
+      "key": "{$2}│{$3} {#38;2;160;208;202}{#}  shell   {$1}",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "packages",
+      "key": "{$2}│{$3} {#38;2;0;224;180}{#}  pkgs    {$1}",
+      "format": "{all} ({pacman} pacman{?flatpak-all}, {flatpak-all} flatpak{?})"
+    },
+    {
+      "type": "uptime",
+      "key": "{$2}│{$3} {#38;2;140;210;217}{#}  uptime  {$1}",
+      "format": "{formatted}"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}├─ {#38;2;160;208;202}󰍛 vitals{#}{$2} ─────────────────────────────────────────────────┤{$3}"
+    },
+    {
+      "type": "cpu",
+      "temp": true,
+      "key": "{$2}│{$3} {#38;2;0;224;180}{#}  cpu     {$1}",
+      "format": "{name}{?temperature} · {temperature}{?}"
+    },
+    {
+      "type": "gpu",
+      "key": "{$2}│{$3} {#38;2;160;208;202}󰢮{#}  gpu     {$1}",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "{$2}│{$3} {#38;2;140;210;217}{#}  mem     {$1}",
+      "format": "{percentage-bar}  {used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "folders": "/",
+      "key": "{$2}│{$3} {#38;2;0;224;180}󰋊{#}  disk    {$1}",
+      "format": "{size-percentage-bar}  {size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "battery",
+      "key": "{$2}│{$3} {#38;2;160;208;202}󰁹{#}  bat     {$1}",
+      "format": "{capacity-bar}  {capacity} ({status})"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}├─ {#38;2;140;210;217} palette{#}{$2} ────────────────────────────────────────────────┤{$3}"
+    },
+    {
+      "type": "colors",
+      "key": "{$2}│{$3} {#38;2;140;210;217}󰏘{#}  normal  {$1}",
+      "symbol": "circle",
+      "block": {
+        "range": [
+          0,
+          7
+        ]
+      }
+    },
+    {
+      "type": "colors",
+      "key": "{$2}│{$3} {#38;2;140;210;217}󰏘{#}  bright  {$1}",
+      "symbol": "circle",
+      "block": {
+        "range": [
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "type": "custom",
+      "format": "{$2}╰────────────────────────────────────────────────────────────╯{$3}"
+    },
+    "break"
+  ]
+}
