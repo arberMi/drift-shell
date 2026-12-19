@@ -149,6 +149,7 @@ return {
     kbNotifications            = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
     kbShowPanels               = "SUPER + K",
+    kbCheatsheet               = "SUPER + Slash",
     kbWallpaper                = "SUPER + SHIFT + W",
     kbTheme                    = "SUPER + SHIFT + T",
     kbLock                     = "SUPER + L",

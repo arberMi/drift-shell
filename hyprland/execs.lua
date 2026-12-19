@@ -31,6 +31,9 @@ hl.on("hyprland.start", function()
 
     -- Start the custom Quickshell bar
     hl.exec_cmd("quickshell -d")
+
+    -- Start the keybinds cheatsheet overlay daemon
+    hl.exec_cmd('quickshell -p "$HOME/.config/hypr/cheatsheet/shell.qml"')
 end)
 
 -- Resizer listeners

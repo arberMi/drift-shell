@@ -178,6 +178,15 @@ create_bind(
     hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call controlcenter toggle')
 )
 
+-- Cheatsheet
+create_bind(
+    vars.kbCheatsheet,
+    hl.dsp.exec_cmd(
+        'quickshell ipc -p "$HOME/.config/hypr/cheatsheet/shell.qml" call cheatsheet toggle ' ..
+        '|| CHEATSHEET_OPEN=1 quickshell -p "$HOME/.config/hypr/cheatsheet/shell.qml"'
+    )
+)
+
 -- Notifications
 create_bind(
     vars.kbNotifications,
