@@ -28,6 +28,9 @@ hl.on("hyprland.start", function()
     -- Forward bluetooth media commands to MPRIS
     hl.exec_cmd("mpris-proxy")
 
+    -- Idle / auto-lock daemon
+    hl.exec_cmd("hypridle")
+
     -- Start wallpaper daemon and restore last wallpaper
     hl.exec_cmd(actions.wallpaper_restore_cmd())
 

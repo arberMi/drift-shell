@@ -205,7 +205,10 @@ create_bind(
 )
 
 -- Clipboard picker and paste via cliphist
-create_bind(vars.kbClipboard, actions.clipboard("pick"))
+create_bind(
+    vars.kbClipboard,
+    hl.dsp.exec_cmd('quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call clipboard toggle')
+)
 create_bind(vars.kbClipboardDel, actions.clipboard("delete"))
 create_bind(
     vars.kbClipboardPasteLatest,
