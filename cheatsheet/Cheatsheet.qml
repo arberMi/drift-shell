@@ -164,7 +164,7 @@ Item {
                             }
                         }
                         Text {
-                            text: "Hyprland · vayrex-shell"
+                            text: "Hyprland · drift-shell"
                             color: Theme.fgSurfaceVariant
                             font.family: Theme.fontFamily
                             font.pixelSize: 12

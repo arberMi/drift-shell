@@ -1,85 +1,129 @@
-# vayrex-shell
+# drift-shell
 
-Hyprland Lua config for CachyOS and Arch. Hyprland loads `~/.config/hypr/hyprland.lua` on startup.
+A Lua-based Hyprland configuration for Arch Linux and CachyOS. It includes
+window and workspace controls, media and brightness shortcuts, screenshots,
+clipboard history, a keybind cheatsheet, and theme files.
 
-The bar, on-screen display, session menu, notifications, and theme picker are not in this repo. Those binds call `~/.config/quickshell/shell.qml`.
+## Install
 
-## Packages
+You need an Arch-based system with Hyprland's Lua configuration support.
+The installer works with Arch Linux and CachyOS. Run it as your normal user.
 
-Install the session and the tools this config launches:
-
-```bash
-sudo pacman -S \
-  hyprland xdg-desktop-portal-hyprland uwsm \
-  gnome-keyring polkit-gnome geoclue gammastep bluez-utils \
-  wl-clipboard cliphist trash-cli \
-  fuzzel foot grim slurp swappy hyprpicker \
-  brightnessctl playerctl wireplumber libnotify \
-  awww gpu-screen-recorder ydotool \
-  quickshell fish btop
-```
-
-`qtengine` supplies the Qt platform theme set in `hyprland/env.lua`. It is not in the official repositories: https://github.com/kossLAN/qtengine
-
-`wayfreeze` is optional. The frozen-screen screenshot bind uses it when it is installed and falls back to a normal region shot otherwise.
-
-The default cursor is `ZhuYuan-White` at size 24. Install that theme, or change `cursorTheme` and `cursorSize` in `variables.lua`.
-
-Enable the ydotool daemon so the “paste latest clipboard” bind can type:
+If Git is missing, install it first.
 
 ```bash
-systemctl --user enable --now ydotool.service
+sudo pacman -Syu --needed git
 ```
 
-## Install the config
-
-Back up an existing Hyprland config, then clone this repo into its place:
+Clone the repository and run the installer.
 
 ```bash
-[ -d ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak
-git clone https://github.com/arberMi/vayrex-shell.git ~/.config/hypr
+git clone https://github.com/arberMi/drift-shell.git "$HOME/.local/share/drift-shell"
+cd "$HOME/.local/share/drift-shell"
+./install.sh
 ```
 
-On first start, Hyprland creates two empty override files if they are missing:
+The installer runs a full system update and installs the packages listed in
+`install.sh` using pacman. Review the package transaction when prompted. It
+then copies the configuration to `~/.config/hypr` and backs up any existing
+configuration to `~/.config/hypr.backup.XXXXXXXX/hypr`. It leaves existing
+personal overrides untouched.
 
-- `~/.config/caelestia/hypr-vars.lua` replaces keys from `variables.lua`. It must `return` a table.
-- `~/.config/caelestia/hypr-user.lua` is loaded after the rest of the config for extra Hyprland setup.
+If you already manage the packages yourself, run
 
-Example `hypr-vars.lua`:
+```bash
+./install.sh --no-packages
+```
+
+The configuration currently expects `~/.config`. A different
+`XDG_CONFIG_HOME` is not supported.
+
+### Start Hyprland
+
+Choose **Hyprland** or **Hyprland (uwsm-managed)** in your display manager.
+You can check the configuration before logging in.
+
+```bash
+hyprland --verify-config -c "$HOME/.config/hypr/hyprland.lua"
+```
+
+### What about the bar?
+
+The main Quickshell bar is **not included in this repository**. Installing the
+`quickshell` package provides the runtime, but does not install that bar.
+If you have the matching shell, place its `shell.qml` and accompanying files
+under `~/.config/quickshell/`. Hyprland starts it when that file exists.
+The control center, notification panel, session menu, and theme picker need
+that shell. The custom lock screen also requires its matching Quickshell
+files. The included keybind cheatsheet runs separately.
+
+## Customize
+
+Edit `~/.config/drift-shell/hypr-vars.lua` to override defaults from
+`variables.lua`. For example
 
 ```lua
 return {
     terminal = "foot",
-    browser = "brave",
-    cursorTheme = "ZhuYuan-White",
+    browser = "firefox",
+    editor = "mousepad",
+    cursorTheme = "Adwaita",
     cursorSize = 24,
+    qtPlatformTheme = "",
+    trashRetentionDays = 0,
 }
 ```
 
-Default app commands live in `variables.lua`: `foot`, `brave`, `codium`, `nautilus`, and `pwvucontrol`. Special-workspace toggles also expect `fish`, `btop`, and whatever apps you enable in `~/.config/caelestia/cli.json`.
+The installer creates a starter file only when no override exists. A value of
+`0` for `trashRetentionDays` disables automatic trash cleanup. Set a positive
+number of days to enable it. Existing installations retain the previous
+30-day default unless overridden.
 
-## Quickshell
+Put additional Hyprland Lua in `~/.config/drift-shell/hypr-user.lua`.
+For special-workspace app settings, use `~/.config/drift-shell/cli.json`.
+Existing files in `~/.config/caelestia/` remain supported as fallbacks.
+Each new-location file takes precedence over its legacy counterpart.
 
-Login runs `quickshell -d`. Volume, brightness, logout, notifications, the control center, and the theme picker run:
+The installer uses Firefox and Mousepad for new overrides. If you keep older
+overrides, check that `browser` and `editor` are installed. The optional
+Antigravity shortcut requires its app or a different `antigravity` command.
+
+`qtPlatformTheme = ""` leaves the Qt platform theme unset by this config.
+To use [qtengine](https://github.com/kossLAN/qtengine), install it separately
+and set `qtPlatformTheme = "qtengine"`. To use a custom cursor, install its
+theme and change `cursorTheme`.
+
+## Useful shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Super + Return` | Open terminal |
+| `Super + W` | Open browser |
+| `Super + E` | Open file manager |
+| `Super + /` | Show keybind cheatsheet |
+| `Super + V` | Pick clipboard history |
+| `Print` | Take a screenshot |
+
+See `variables.lua` for all shortcuts and app commands. Some shortcuts depend
+on optional apps or the separate Quickshell bar.
+The frozen screenshot shortcut uses `wayfreeze` when available and falls
+back to a normal region screenshot. The paste-latest shortcut also requires
+the ydotool daemon.
+
+## Update
+
+From the cloned repository, run
 
 ```bash
-quickshell ipc -p "$HOME/.config/quickshell/shell.qml" --any-display call <target> <action>
+git pull
+./install.sh --no-packages
 ```
 
-Install your shell at `~/.config/quickshell/shell.qml` before using those binds. Hyprland itself still starts without it.
+Each install backs up the current `~/.config/hypr`. Copy any local changes
+you want to keep from the backup, or keep personal settings in
+`~/.config/drift-shell/`.
+Run `./install.sh` without `--no-packages` if an update adds dependencies.
 
-## Log in
+## License
 
-From the display manager, choose **Hyprland** or **Hyprland (uwsm-managed)**.
-
-From a TTY:
-
-```bash
-uwsm start -e -D Hyprland hyprland.desktop
-```
-
-Check the config without starting a session:
-
-```bash
-hyprland --verify-config
-```
+[MIT](LICENSE)

@@ -11,8 +11,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
-    -- Auto delete trash 30 days old
-    hl.exec_cmd("trash-empty 30")
+    -- Optionally remove trash entries older than the configured age.
+    if type(vars.trashRetentionDays) == "number" and vars.trashRetentionDays >= 1 then
+        hl.exec_cmd("trash-empty " .. math.floor(vars.trashRetentionDays))
+    end
 
     -- Cursors
     hl.exec_cmd("hyprctl setcursor " .. vars.cursorTheme .. " " .. vars.cursorSize)
@@ -30,7 +32,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(actions.wallpaper_restore_cmd())
 
     -- Start the custom Quickshell bar
-    hl.exec_cmd("quickshell -d")
+    local shell_file = io.open((os.getenv("HOME") or "") .. "/.config/quickshell/shell.qml", "r")
+    if shell_file then
+        shell_file:close()
+        hl.exec_cmd("quickshell -d")
+    end
 
     -- Start the keybinds cheatsheet overlay daemon
     hl.exec_cmd('quickshell -p "$HOME/.config/hypr/cheatsheet/shell.qml"')

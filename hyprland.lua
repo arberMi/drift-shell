@@ -1,6 +1,9 @@
 local home   = os.getenv("HOME")
 local hypr   = home .. "/.config/hypr"
-package.path = package.path .. ";" .. home .. "/.config/caelestia/?.lua"
+local config = home .. "/.config"
+local user_config = config .. "/drift-shell"
+local legacy_config = config .. "/caelestia"
+package.path = package.path .. ";" .. user_config .. "/?.lua;" .. legacy_config .. "/?.lua"
 
 -- Create a file if it doesn't exist, optionally with initial content
 local function maybe_create(file, content)
@@ -41,11 +44,24 @@ end
 -- Maybe set current colours to defaults
 maybe_copy(hypr .. "/scheme/default.lua", hypr .. "/scheme/current.lua")
 
+-- Prefer the new location while keeping existing installations working.
+local function user_file(name, initial)
+    for _, directory in ipairs({ user_config, legacy_config }) do
+        local path = directory .. "/" .. name
+        local f = io.open(path, "r")
+        if f then
+            f:close()
+            return path
+        end
+    end
+
+    local path = user_config .. "/" .. name
+    return maybe_create(path, initial) and path or nil
+end
+
 -- User variables
-local overrides = maybe_create(
-    home .. "/.config/caelestia/hypr-vars.lua",
-    "return {}\n"
-) and require("hypr-vars") or {}
+local vars_file = user_file("hypr-vars.lua", "return {}\n")
+local overrides = vars_file and dofile(vars_file) or {}
 
 if type(overrides) == "table" then
     local vars = require("variables")
@@ -76,6 +92,7 @@ require("hyprland.gestures")
 require("hyprland.keybinds")
 
 -- User configs
-if maybe_create(home .. "/.config/caelestia/hypr-user.lua") then
-    require("hypr-user")
+local extra_file = user_file("hypr-user.lua", "")
+if extra_file then
+    dofile(extra_file)
 end

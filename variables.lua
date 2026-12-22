@@ -55,6 +55,8 @@ return {
     brightnessStep             = 5,
     cursorTheme                = "ZhuYuan-White",
     cursorSize                 = 24,
+    qtPlatformTheme            = "qtengine",
+    trashRetentionDays         = 30,
     sleepGestureCmd            = "systemctl suspend-then-hibernate",
     specialWsCloseAny          = true,
 
